@@ -274,6 +274,7 @@ public class StarterBotAuto extends OpMode {
                 break;
             case DRIVE:
                 telemetry.addLine("Drive");
+                //Put the - on the DRIVE_SPEED
                 if (drive(DRIVE_SPEED, -100, DistanceUnit.MM, 2)) {
                     autonomousState = AutonomousState.COMPLETE;
                 }

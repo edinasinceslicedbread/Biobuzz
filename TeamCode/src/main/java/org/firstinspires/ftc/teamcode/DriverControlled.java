@@ -268,7 +268,7 @@ public class DriverControlled extends OpMode {
                 windmillServo.setPower(1);
                 intakePower += 0.5;
             } else {
-                windmillServo.setPower(0.5);
+                windmillServo.setPower(0);
             }
         }
 
