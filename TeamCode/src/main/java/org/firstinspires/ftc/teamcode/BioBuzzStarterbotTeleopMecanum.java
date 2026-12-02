@@ -73,8 +73,8 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1450;
-    public final int LAUNCHER_MIN_VELOCITY = 1450;
+    public final int LAUNCHER__VELOCITY = 1400;
+    public final int LAUNCHER_MIN_VELOCITY = 1400;
 
 
     /*
@@ -275,9 +275,9 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
          * Otherwise, we start spinning the launcher down.
          */
         if (gamepad1.right_bumper) {
-            launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+            launcher.setVelocity(LAUNCHER_MIN_VELOCITY);
         } else {
-            launcher.setVelocity(0);
+            launcher.setVelocity(0.5);
         }
 
         /*
@@ -288,8 +288,8 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
          * inside the hopper.
          */
         if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-            windmillServo.setPower(1);
-            intakePower += 0.5;
+            windmillServo.setPower(0);
+            intakePower += 0;
         } else {
             windmillServo.setPower(0);
         }
