@@ -347,7 +347,7 @@ public class StarterBotAuto extends OpMode {
      * holdSeconds. "false" otherwise.
      */
     boolean drive(double speed, double distance, DistanceUnit distanceUnit, double holdSeconds) {
-        final double TOLERANCE_MM = 0;
+        final double TOLERANCE_MM = 5;
         /*
          * In this function we use a DistanceUnits. This is a class that the FTC SDK implements
          * which allows us to accept different input units depending on the user's preference.
