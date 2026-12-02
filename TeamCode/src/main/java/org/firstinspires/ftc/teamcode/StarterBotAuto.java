@@ -255,9 +255,10 @@ public class StarterBotAuto extends OpMode {
                 telemetry.addLine("DriveBeforeLaunch");
                 if (drive(DRIVE_SPEED, 100, DistanceUnit.MM, 2)) {
                     launchTimer.reset();
+                    telemetry.addLine("Set state to launch");
                     autonomousState=AutonomousState.LAUNCH;
                 }
-                    break;
+                break;
 
             case LAUNCH:
 
