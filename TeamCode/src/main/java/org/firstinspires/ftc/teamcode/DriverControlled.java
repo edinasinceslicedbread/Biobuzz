@@ -257,7 +257,6 @@ public class DriverControlled extends OpMode {
             launcher.setVelocity(LAUNCHER_MIN_VELOCITY);
         } else {
             launcher.setVelocity(0);
-            launcher.setVelocity(0);
 
 
             /*
@@ -268,7 +267,7 @@ public class DriverControlled extends OpMode {
              * inside the hopper.
              */
             if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-                windmillServo.setPower(0.5);
+                windmillServo.setPower(1);
                 intakePower += 0.5;
             } else {
                 windmillServo.setPower(0);
