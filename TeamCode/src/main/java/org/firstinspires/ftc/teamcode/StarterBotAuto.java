@@ -255,9 +255,10 @@ public class StarterBotAuto extends OpMode {
                 telemetry.addLine("DriveBeforeLaunch");
                 if (drive(DRIVE_SPEED, 100, DistanceUnit.MM, 2)) {
                     launchTimer.reset();
+                    telemetry.addLine("Set state to launch");
                     autonomousState=AutonomousState.LAUNCH;
                 }
-                    break;
+                break;
 
             case LAUNCH:
 
@@ -277,7 +278,8 @@ public class StarterBotAuto extends OpMode {
                 break;
             case DRIVE:
                 telemetry.addLine("Drive");
-                if (drive(DRIVE_SPEED, 100, DistanceUnit.MM, 2)) {
+                //Put the - on the DRIVE_SPEED
+                if (drive(DRIVE_SPEED, -100, DistanceUnit.MM, 2)) {
                     autonomousState = AutonomousState.COMPLETE;
                 }
                 break;
@@ -350,7 +352,7 @@ public class StarterBotAuto extends OpMode {
      * holdSeconds. "false" otherwise.
      */
     boolean drive(double speed, double distance, DistanceUnit distanceUnit, double holdSeconds) {
-        final double TOLERANCE_MM = 0;
+        final double TOLERANCE_MM = 5;
         /*
          * In this function we use a DistanceUnits. This is a class that the FTC SDK implements
          * which allows us to accept different input units depending on the user's preference.
