@@ -138,14 +138,15 @@ public class DriverControlled extends OpMode {
         /*
          * set Feeders to an initial value to initialize the servo controller
          */
-        leftIntakeServo.setPower(0.25);
-        rightIntakeServo.setPower(0.25);
-        windmillServo.setPower(0.1);
+        leftIntakeServo.setPower(0);
+        rightIntakeServo.setPower(0);
+        windmillServo.setPower(0);
 
         /*
          * Much like our drivetrain motors, we set the right intake servo to reverse so that both
          * servos work to pull elements into the intake.
          */
+        leftIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
         rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
         windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
@@ -253,8 +254,10 @@ public class DriverControlled extends OpMode {
          */
         if (gamepad1.right_bumper) {
             launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+            launcher.setVelocity(LAUNCHER_MIN_VELOCITY);
         } else {
-            launcher.setVelocity(1);
+            launcher.setVelocity(0);
+            launcher.setVelocity(0);
 
 
             /*
@@ -265,7 +268,7 @@ public class DriverControlled extends OpMode {
              * inside the hopper.
              */
             if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-                windmillServo.setPower(1);
+                windmillServo.setPower(0.5);
                 intakePower += 0.5;
             } else {
                 windmillServo.setPower(0);
