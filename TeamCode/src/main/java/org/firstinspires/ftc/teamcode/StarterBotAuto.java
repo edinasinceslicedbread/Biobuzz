@@ -128,7 +128,8 @@ public class StarterBotAuto extends OpMode {
         DRIVEBEFORELAUNCH,
         LAUNCH,
         DRIVE,
-        COMPLETE
+        COMPLETE,
+        TURNANDDRIVE
     }
 
     /*
@@ -278,8 +279,18 @@ public class StarterBotAuto extends OpMode {
                 break;
             case DRIVE:
                 telemetry.addLine("Drive");
-                //Put the - on the DRIVE_SPEED
-                if (drive(DRIVE_SPEED, -100, DistanceUnit.MM, 2)) {
+                if (drive(DRIVE_SPEED, 2717.8, DistanceUnit.MM, 2)) {
+                    autonomousState = AutonomousState.COMPLETE;
+                }
+                break;
+            case TURNANDDRIVE:
+                ElapsedTime turingTime = new ElapsedTime();
+                if (turingTime.seconds()>1) {
+                    telemetry.addLine("Turning and Driving");
+                    leftDrive.setPower(-0.5);
+                    rightDrive.setPower(0.5);
+                }
+                if (drive(DRIVE_SPEED, 1117.6, DistanceUnit.MM, 0.5)){
                     autonomousState = AutonomousState.COMPLETE;
                 }
                 break;
