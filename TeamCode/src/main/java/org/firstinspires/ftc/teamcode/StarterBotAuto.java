@@ -280,7 +280,7 @@ public class StarterBotAuto extends OpMode {
             case DRIVE:
                 telemetry.addLine("Drive");
                 if (drive(DRIVE_SPEED, 2717.8, DistanceUnit.MM, 2)) {
-                    autonomousState = AutonomousState.COMPLETE;
+                    autonomousState = AutonomousState.TURNANDDRIVE;
                 }
                 break;
             case TURNANDDRIVE:
