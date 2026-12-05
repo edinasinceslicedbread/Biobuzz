@@ -269,6 +269,10 @@ public class StarterBotAuto extends OpMode {
                     launch(false);
                     intakePower = 0;
                     autonomousState = AutonomousState.DRIVE;
+
+                    if (launchTimer.seconds() > 3)  {
+                        launch(true);
+                    }
                 }
                 break;
             case DRIVE:
