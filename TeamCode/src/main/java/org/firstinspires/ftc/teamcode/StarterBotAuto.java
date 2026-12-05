@@ -237,6 +237,7 @@ public class StarterBotAuto extends OpMode {
     public void start() {
     }
     ElapsedTime launchTimer = new ElapsedTime();
+    ElapsedTime turingTime = new ElapsedTime();
     /*
      * This code runs REPEATEDLY after the driver hits START but before they hit STOP.
      */
@@ -284,7 +285,7 @@ public class StarterBotAuto extends OpMode {
                 }
                 break;
             case TURNANDDRIVE:
-                ElapsedTime turingTime = new ElapsedTime();
+                turingTime.reset();
                 if (turingTime.seconds()>1) {
                     telemetry.addLine("Turning and Driving");
                     leftDrive.setPower(-0.5);
