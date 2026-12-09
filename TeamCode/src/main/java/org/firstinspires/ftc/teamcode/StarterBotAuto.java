@@ -285,12 +285,7 @@ public class StarterBotAuto extends OpMode {
                 }
                 break;
             case TURNANDDRIVE:
-                turingTime.reset();
-                if (turingTime.seconds()>1) {
-                    telemetry.addLine("Turning and Driving");
-                    leftDrive.setPower(-0.5);
-                    rightDrive.setPower(0.5);
-                }
+                if(rotate(DRIVE_SPEED, 90, AngleUnit.DEGREES, 1))
                 if (drive(DRIVE_SPEED, 1117.6, DistanceUnit.MM, 0.5)){
                     autonomousState = AutonomousState.COMPLETE;
                 }
