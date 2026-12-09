@@ -268,25 +268,24 @@ public class StarterBotAuto extends OpMode {
                 leftDrive.setZeroPowerBehavior(BRAKE);
                 rightDrive.setZeroPowerBehavior(BRAKE);
                 launch(true);
-                if (launchTimer.seconds() > 10) {
+                if (launchTimer.seconds() > 7) {
                     launch(false);
                     intakePower = 0;
                     autonomousState = AutonomousState.DRIVE;
 
-                    if (launchTimer.seconds() > 3)  {
-                        launch(true);
-                    }
                 }
                 break;
             case DRIVE:
                 telemetry.addLine("Drive");
-                if (drive(DRIVE_SPEED, 2717.8, DistanceUnit.MM, 2)) {
+                if (drive(DRIVE_SPEED, 2617.8, DistanceUnit.MM, 1)) {
                     autonomousState = AutonomousState.TURNANDDRIVE;
                 }
                 break;
             case TURNANDDRIVE:
-                if(rotate(DRIVE_SPEED, 90, AngleUnit.DEGREES, 1))
-                if (drive(DRIVE_SPEED, 1117.6, DistanceUnit.MM, 0.5)){
+                if(rotate(DRIVE_SPEED, 90, AngleUnit.DEGREES, 1)) {
+
+                }
+                if (drive(DRIVE_SPEED, 1017.6, DistanceUnit.MM, 0.5)){
                     autonomousState = AutonomousState.COMPLETE;
                 }
                 break;
